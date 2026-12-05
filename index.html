@@ -277,7 +277,75 @@
       .hero-content, .hero::before { animation: none !important; }
       .reveal-ready .reveal { opacity: 1; transform: none; transition: none; }
     }
- </style>
+ 
+    /* Compact Real Estate album: thumbnails stay inside the album grid */
+    .real-estate-gallery {
+      width: min(100%, 980px);
+      margin: 48px auto 0;
+      padding: 38px 24px 12px;
+      border-top: 1px solid rgba(231,185,87,.22);
+    }
+    .real-estate-gallery-head {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 24px;
+    }
+    .real-estate-gallery-head h3 {
+      font: 800 clamp(24px,3vw,32px)/1.15 Manrope,sans-serif;
+      letter-spacing: -1px;
+      margin: 0 0 9px;
+    }
+    .real-estate-gallery-head p { color:var(--muted); margin:0; font-size:13px; }
+    .real-estate-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+      width:100%;
+    }
+    .real-estate-photo {
+      min-width:0;
+      margin:0;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:var(--surface);
+      cursor:zoom-in;
+    }
+    .real-estate-photo img {
+      display:block;
+      width:100%;
+      height:220px;
+      max-width:100%;
+      object-fit:cover;
+      aspect-ratio:16/10;
+      transition:transform .35s ease;
+    }
+    .real-estate-photo:hover img { transform:scale(1.03); }
+    .real-estate-photo figcaption {
+      padding:12px 15px;
+      border-top:1px solid var(--line);
+      background:linear-gradient(120deg,rgba(15,23,34,.98),rgba(10,15,23,.96));
+    }
+    .real-estate-photo figcaption strong {
+      display:block;
+      font:700 14px Manrope,sans-serif;
+      margin-bottom:3px;
+    }
+    .real-estate-photo figcaption span { color:var(--muted); font-size:11px; }
+    @media(max-width:760px) {
+      .real-estate-gallery { width:100%; padding:30px 15px 8px; margin-top:36px; }
+      .real-estate-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      .real-estate-photo img { height:135px; }
+      .real-estate-photo figcaption { padding:10px; }
+      .real-estate-photo figcaption strong { font-size:12px; }
+      .real-estate-photo figcaption span { font-size:10px; }
+    }
+    @media(max-width:390px) {
+      .real-estate-grid { grid-template-columns:1fr; }
+      .real-estate-photo img { height:190px; }
+    }
+
+  </style>
 </head>
 <body>
   <header class="topbar">
