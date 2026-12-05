@@ -348,7 +348,7 @@
             <div class="service-content"><div class="service-number">02 / NATURE</div><h3>Nature</h3><p>Capture the beauty of coastlines, forests, rivers and destinations.</p><a class="service-link" href="#contact" data-service="Nature">Discuss your project ↗</a></div>
           </article>
           <article class="service" style="--photo:url('./real-estate-development-wide.jpg')">
-            <div class="service-content"><div class="service-number">03 / REAL ESTATE</div><h3>Real Estate</h3><p>Give properties, resorts and developments a compelling overview.</p><a class="service-link" href="#contact" data-service="Real Estate">Discuss your project ↗</a></div>
+            <div class="service-content"><div class="service-number">03 / REAL ESTATE</div><h3>Real Estate</h3><p>Give properties, resorts and developments a compelling overview.</p><a class="service-link" href="#real-estate-gallery">View photo album ↗</a></div>
           </article>
           <article class="service" style="--photo:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85')">
             <div class="service-content"><div class="service-number">04 / CORPORATE</div><h3>Corporate Events</h3><p>Add a new perspective to launches, outdoor events and brand experiences.</p><a class="service-link" href="#contact" data-service="Corporate Events">Discuss your project ↗</a></div>
@@ -360,29 +360,6 @@
       </div>
     </section>
 
-    <section class="portfolio" id="portfolio">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">Selected Visuals</div>
-          <h2>A different view changes everything.</h2>
-          <p>A look at the aerial imagery already featured in the Aerial Views collection.</p>
-        </div>
-        <div class="portfolio-grid">
-          <figure class="portfolio-card">
-            <img src="./nature-aerial-1.jpg" alt="Aerial view of green countryside and natural landscape" loading="lazy">
-            <figcaption><strong>Nature from Above</strong><span>Landscapes · Nature · Destinations</span></figcaption>
-          </figure>
-          <figure class="portfolio-card">
-            <img src="./nature-aerial-2.jpg" alt="Aerial view of green fields and waterways" loading="lazy">
-            <figcaption><strong>Landscape Perspectives</strong><span>Fields · Rivers · Natural patterns</span></figcaption>
-          </figure>
-          <figure class="portfolio-card">
-            <img src="./real-estate-aerial.jpg.png" alt="Aerial view of a property surrounded by greenery" loading="lazy">
-            <figcaption><strong>Property Showcase</strong><span>Real Estate · Land · Developments</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    
         <div class="real-estate-gallery" id="real-estate-gallery">
           <div class="real-estate-gallery-head">
             <div>
@@ -410,6 +387,31 @@
             </figure>
           </div>
         </div>
+
+
+    <section class="portfolio" id="portfolio">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Selected Visuals</div>
+          <h2>A different view changes everything.</h2>
+          <p>A look at the aerial imagery already featured in the Aerial Views collection.</p>
+        </div>
+        <div class="portfolio-grid">
+          <figure class="portfolio-card">
+            <img src="./nature-aerial-1.jpg" alt="Aerial view of green countryside and natural landscape" loading="lazy">
+            <figcaption><strong>Nature from Above</strong><span>Landscapes · Nature · Destinations</span></figcaption>
+          </figure>
+          <figure class="portfolio-card">
+            <img src="./nature-aerial-2.jpg" alt="Aerial view of green fields and waterways" loading="lazy">
+            <figcaption><strong>Landscape Perspectives</strong><span>Fields · Rivers · Natural patterns</span></figcaption>
+          </figure>
+          <figure class="portfolio-card">
+            <img src="./real-estate-aerial.jpg.png" alt="Aerial view of a property surrounded by greenery" loading="lazy">
+            <figcaption><strong>Property Showcase</strong><span>Real Estate · Land · Developments</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    
 </section>
     
 <section id="about">
@@ -534,6 +536,12 @@
     </div>
   </footer>
 
+
+  <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Enlarged real estate photograph">
+    <button type="button" id="closePhotoLightbox" aria-label="Close enlarged photograph">×</button>
+    <img id="lightboxImage" src="" alt="">
+  </div>
+
   <a class="wa-float" href="https://wa.me/916366025666?text=Hello%20Aerial%20Views%2C%20I%27d%20like%20to%20enquire%20about%20a%20drone%20shoot." target="_blank" rel="noopener noreferrer" aria-label="Enquire with Aerial Views on WhatsApp" title="Enquire on WhatsApp">✆</a>
 
   <script>
@@ -640,6 +648,31 @@
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.location.href = url;
     });
+
+    // Real Estate album: open photographs in a full-screen lightbox.
+    const photoLightbox = document.getElementById("photoLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const closePhotoLightbox = document.getElementById("closePhotoLightbox");
+    document.querySelectorAll(".real-estate-photo img").forEach(photo => {
+      photo.addEventListener("click", () => {
+        lightboxImage.src = photo.src;
+        lightboxImage.alt = photo.alt;
+        photoLightbox.classList.add("open");
+        closePhotoLightbox.focus();
+      });
+    });
+    function closeLightbox() {
+      photoLightbox.classList.remove("open");
+      lightboxImage.src = "";
+    }
+    closePhotoLightbox.addEventListener("click", closeLightbox);
+    photoLightbox.addEventListener("click", event => {
+      if (event.target === photoLightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && photoLightbox.classList.contains("open")) closeLightbox();
+    });
+
   </script>
 </body>
 </html>
